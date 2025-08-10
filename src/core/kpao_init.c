@@ -12,7 +12,7 @@
 /* 监控子系统初始化 */
 int kpao_monitor_init(struct kpao_monitor *monitor)
 {
-    int i;
+    int i, ret;
     
     if (!monitor)
         return -EINVAL;
@@ -30,6 +30,13 @@ int kpao_monitor_init(struct kpao_monitor *monitor)
     monitor->history_idx = 0;
     monitor->current_data = NULL;
     
+    /* 初始化CPU监控器 */
+    ret = kpao_cpu_monitor_init();
+    if (ret) {
+        kpao_err("Failed to initialize CPU monitor: %d\n", ret);
+        return ret;
+    }
+
     /* 初始化定时器 */
     timer_setup(&monitor->timer, kpao_timer_callback, 0);
     
@@ -53,6 +60,8 @@ void kpao_monitor_cleanup(struct kpao_monitor *monitor)
     
     /* 停止监控 */
     kpao_monitor_stop(monitor);
+    /* 清理CPU监控器 */
+    kpao_cpu_monitor_cleanup();
     
     /* 清理历史数据 */
     spin_lock_irqsave(&monitor->data_lock, flags);

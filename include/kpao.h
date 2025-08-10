@@ -133,6 +133,11 @@ int kpao_monitor_init(struct kpao_monitor *monitor);
 void kpao_monitor_cleanup(struct kpao_monitor *monitor);
 void kpao_monitor_start(struct kpao_monitor *monitor);
 void kpao_monitor_stop(struct kpao_monitor *monitor);
+void kpao_collect_cpu_data(struct kpao_cpu_data *cpu_data);
+void kpao_cpu_monitor_cleanup(void);
+int kpao_cpu_monitor_init(void);
+void kpao_analyze_cpu_performance(struct kpao_cpu_data *cpu_data, 
+                                 struct kpao_analysis_result *result);
 
 /* 分析引擎 */
 int kpao_analyzer_init(struct kpao_analyzer *analyzer);

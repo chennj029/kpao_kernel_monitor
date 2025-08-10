@@ -41,11 +41,6 @@ struct kpao_global_stats kpao_stats;
 struct kpao_config kpao_cfg;
 struct kpao_instance *kpao;
 
-EXPORT_SYMBOL(kpao_enabled);
-EXPORT_SYMBOL(kpao_auto_tune);
-EXPORT_SYMBOL(kpao_debug);
-EXPORT_SYMBOL(kpao_stats);
-EXPORT_SYMBOL(kpao_cfg);
 
 /* 定时器回调函数 - 触发性能数据收集 */
 void kpao_timer_callback(struct timer_list *timer)
@@ -126,15 +121,10 @@ void kpao_collect_perf_data(struct kpao_perf_data *data)
     /* 记录时间戳 */
     ktime_get_real_ts64(&data->timestamp);
     
-    /* CPU数据收集 - 这里先实现基础版本 */
+    /* CPU数据收集 - 使用新的详细监控 */
     if (kpao_cfg.enable_cpu_monitor) {
-        /* TODO: 实现详细的CPU监控 */
-        data->cpu.user_time = 0;
-        data->cpu.system_time = 0;
-        data->cpu.idle_time = 0;
-        data->cpu.iowait_time = 0;
-        data->cpu.nr_running = 0;
-        data->cpu.nr_blocked = 0;
+        kpao_collect_cpu_data(&data->cpu);
+        data->cpu_utilization = data->cpu.utilization;
     }
     
     /* 内存数据收集 */

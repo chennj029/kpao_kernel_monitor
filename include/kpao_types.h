@@ -21,13 +21,24 @@ struct kpao_cpu_data {
     u64 system_time;        /* 系统态时间 */
     u64 idle_time;          /* 空闲时间 */
     u64 iowait_time;        /* I/O等待时间 */
-    u32 load_avg_1min;      /* 1分钟负载平均值 */
+    u64 irq_time;           /* 硬中断时间 */
+    u64 softirq_time;       /* 软中断时间 */
+    u64 steal_time;         /* 虚拟化steal时间 */
+    u64 guest_time;         /* 客户机时间 */
+    
+    u32 load_avg_1min;      /* 1分钟负载平均值(千分比) */
     u32 load_avg_5min;      /* 5分钟负载平均值 */
     u32 load_avg_15min;     /* 15分钟负载平均值 */
     u32 nr_running;         /* 运行中进程数 */
     u32 nr_blocked;         /* 阻塞进程数 */
     u32 context_switches;   /* 上下文切换次数 */
     u32 interrupts;         /* 中断次数 */
+    u32 utilization;        /* CPU使用率(千分比) */
+    u32 avg_frequency;      /* 平均频率(MHz) */
+    
+    /* 每CPU统计 */
+    u32 nr_cpus;            /* CPU数量 */
+    u32 online_cpus;        /* 在线CPU数量 */
 };
 
 /* 内存性能数据 */

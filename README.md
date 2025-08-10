@@ -51,8 +51,7 @@ echo 1 > /sys/kernel/kpao/auto_tune
 - Week 4: 用户接口与测试优化
 
 ## 作者
-开发者：[Your Name]
-项目用途：求职作品集 - 内核/操作系统工程师岗位
+开发者：chennj
 
 ## 许可证
 GPL v2 (与Linux内核保持一致)
